@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تقرير الإسشاري النفسي شهري مارس وإبريل 2026 – مشروع الخريجات 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8D08A;
+    --gold-dark: #8B6914;
+    --cream: #FDF8F0;
+    --ink: #1A1208;
+    --ink-soft: #3D2E0A;
+    --rose: #B85C6E;
+    --teal: #2D7A6F;
+    --sky: #3A7FB5;
+    --purple: #6B4FA0;
+    --orange-2th: #E67E22;
+    --section-bg: rgba(201,168,76,0.06);
+    --border: rgba(201,168,76,0.25);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Tajawal', sans-serif; background: var(--cream); color: var(--ink); line-height: 1.75; direction: rtl; }
+
+  /* ===== HERO ===== */
+  .hero {
+    background: linear-gradient(135deg, #1A1208 0%, #2E1E06 40%, #1A1208 100%);
+    padding: 60px 20px;
+    text-align: center;
+    position: relative;
+    border-bottom: 4px solid var(--gold);
+  }
+  .hero h1 { font-family: 'Amiri', serif; font-size: clamp(24px, 5vw, 40px); color: #fff; margin-bottom: 10px; }
+  .hero h1 span { color: var(--gold); }
+  .hero-sub { color: rgba(255,255,255,0.6); font-size: 15px; letter-spacing: 1px; }
+
+  /* ===== NAVIGATION ===== */
+  .nav-wrap {
+    background: #fff;
+    border-bottom: 2px solid var(--border);
+    position: sticky; top: 0; z-index: 100;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+  }
+  .nav-tabs { display: flex; overflow-x: auto; max-width: 1200px; margin: 0 auto; padding: 0 10px; scrollbar-width: none; }
+  .nav-tabs::-webkit-scrollbar { display: none; }
+  .nav-tab {
+    padding: 16px 20px; cursor: pointer; font-size: 14px; font-weight: 700; color: #888;
+    border-bottom: 3px solid transparent; transition: all 0.3s; white-space: nowrap;
+  }
+  .nav-tab.active { color: var(--gold-dark); border-bottom-color: var(--gold); background: rgba(201,168,76,0.05); }
+
+  /* ===== CONTENT AREA ===== */
+  .main { max-width: 1200px; margin: 0 auto; padding: 40px 20px; }
+  .section { display: none; animation: fadeIn 0.5s ease; }
+  .section.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* ===== STATS & TABLES ===== */
+  .card { background: #fff; border-radius: 16px; border: 1px solid var(--border); padding: 25px; margin-bottom: 25px; box-shadow: 0 4px 15px rgba(0,0,0,0.03); }
+  .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 15px; margin-bottom: 30px; }
+  .stat-card { background: #fff; border-radius: 12px; border: 1px solid var(--border); padding: 20px; text-align: center; transition: 0.3s; }
+  .stat-card:hover { transform: translateY(-5px); border-color: var(--gold); }
+  .stat-number { font-family: 'Amiri', serif; font-size: 38px; font-weight: 800; color: var(--ink-soft); }
+  .stat-label { font-size: 13px; color: #888; margin-top: 5px; font-weight: 600; }
+
+  table { width: 100%; border-collapse: collapse; margin: 15px 0; border-radius: 12px; overflow: hidden; }
+  th { background: var(--ink); color: var(--gold-light); padding: 15px; font-weight: 700; text-align: center; font-size: 14px; }
+  td { padding: 12px; border-bottom: 1px solid #f0f0f0; text-align: center; font-size: 14px; font-weight: 500; }
+  tr:nth-child(even) { background: #fafafa; }
+  tr:hover { background: rgba(201,168,76,0.05); }
+
+  /* ===== ACTIVITIES BLOCKS ===== */
+  .act-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; }
+  .act-card { border-radius: 12px; border: 1px solid var(--border); background: #fff; padding: 20px; }
+  .act-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; padding-bottom: 10px; border-bottom: 1px dashed #ddd; }
+  .act-title { font-size: 16px; font-weight: 700; color: var(--ink-soft); }
+  .act-total { background: var(--section-bg); color: var(--gold-dark); padding: 4px 12px; border-radius: 20px; font-size: 13px; font-weight: 700; }
+  
+  .progress-row { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; font-size: 13px; }
+  .progress-label { width: 45px; font-weight: 700; color: #555; }
+  .progress-track { flex: 1; height: 10px; background: #eee; border-radius: 5px; overflow: hidden; }
+  .progress-fill { height: 100%; border-radius: 5px; }
+  .progress-val { width: 25px; text-align: left; font-weight: 700; }
+
+  .act-facilitators { margin-top: 15px; font-size: 12px; color: #666; background: #fafafa; padding: 10px; border-radius: 8px; }
+  .act-facilitators span { font-weight: 700; color: var(--ink); }
+
+  /* ===== ANALYSIS BLOCKS ===== */
+  .analysis-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+  .analysis-card { padding: 20px; border-radius: 12px; border-right: 5px solid; height: 100%; background: #fff; box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
+  .positive { border-right-color: var(--teal); }
+  .improvement { border-right-color: var(--rose); }
+  .risk { border-right-color: var(--orange-2th); }
+
+  /* ===== FACILITATORS ===== */
+  .fac-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
+  .fac-card { background: #fff; border: 1px solid var(--border); border-radius: 15px; padding: 20px; text-align: center; }
+  .fac-tag { font-size: 11px; padding: 4px 10px; border-radius: 20px; background: var(--section-bg); color: var(--gold-dark); font-weight: 700; margin-bottom: 10px; display: inline-block; }
+
+  /* ===== FOOTER ===== */
+  .footer { text-align: center; padding: 40px; color: #aaa; font-size: 13px; border-top: 1px solid var(--border); }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div style="font-family:'Amiri'; color:var(--gold); font-size:20px; margin-bottom:10px">❧ تقرير الإسشاري النفسي❧</div>
+  <h1>مشروع الخريجات – <span>حفل إفطار 2026</span></h1>
+  <p class="hero-sub">يتضمن الإحصاءات العامة، تفصيل كافة الأنشطة الستة، تقييم الميسرات، والتوصيات</p>
+</div>
+
+<div class="nav-wrap">
+  <div class="nav-tabs">
+    <div class="nav-tab active" data-tab="stats">📊 الإحصاءات العامة</div>
+    <div class="nav-tab" data-tab="activities">🎭 تفصيل الأنشطة الستة</div>
+    <div class="nav-tab" data-tab="facilitators">👩‍🏫 تقييم الميسرات</div>
+    <div class="nav-tab" data-tab="analysis">🔍 التحليل والمخاطر</div>
+  </div>
+</div>
+
+<div class="main">
+
+  <!-- القسم 1: إحصاءات عامة -->
+  <section class="section active" id="tab-stats">
+    <div class="stats-grid">
+      <div class="stat-card" style="border-top: 4px solid var(--sky)">
+        <div class="stat-label">إجمالي 1 ثانوي</div>
+        <div class="stat-number" style="color:var(--sky)">27</div>
+      </div>
+      <div class="stat-card" style="border-top: 4px solid var(--orange-2th)">
+        <div class="stat-label">إجمالي 2 ثانوي</div>
+        <div class="stat-number" style="color:var(--orange-2th)">18</div>
+      </div>
+      <div class="stat-card" style="border-top: 4px solid var(--purple)">
+        <div class="stat-label">إجمالي 3 ثانوي</div>
+        <div class="stat-number" style="color:var(--purple)">26</div>
+      </div>
+      <div class="stat-card" style="border-top: 4px solid var(--gold)">
+        <div class="stat-label">إجمالي المشاركات الفعلي</div>
+        <div class="stat-number">71</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 style="font-family:'Amiri'; margin-bottom:15px; color:var(--ink-soft)">التوزيع العددي التفصيلي لكل ميسرة</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>الميسرة</th>
+            <th>1 ثانوي</th>
+            <th>2 ثانوي</th>
+            <th>3 ثانوي</th>
+            <th>إجمالي المشاركات</th>
+            <th>نسبة الإشراك</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>نجلاء</strong></td>
+            <td>7</td>
+            <td>3</td>
+            <td>7</td>
+            <td><strong>17</strong></td>
+            <td>42.5%</td>
+          </tr>
+          <tr>
+            <td><strong>شيماء</strong></td>
+            <td>8</td>
+            <td>4</td>
+            <td>4</td>
+            <td><strong>16</strong></td>
+            <td>37.2%</td>
+          </tr>
+          <tr>
+            <td><strong>منة</strong></td>
+            <td>6</td>
+            <td>8</td>
+            <td>7</td>
+            <td><strong>21</strong></td>
+            <td>56.8%</td>
+          </tr>
+          <tr>
+            <td><strong>إيمان</strong></td>
+            <td>6</td>
+            <td>3</td>
+            <td>8</td>
+            <td><strong>17</strong></td>
+            <td>39.5%</td>
+          </tr>
+          <tr style="background:var(--section-bg); font-weight:700">
+            <td><strong>المجموع الكلي</strong></td>
+            <td style="color:var(--sky)">27</td>
+            <td style="color:var(--orange-2th)">18</td>
+            <td style="color:var(--purple)">26</td>
+            <td><strong>71</strong></td>
+            <td>-</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- القسم 2: تفصيل الأنشطة -->
+  <section class="section" id="tab-activities">
+    <div class="card">
+      <h3 style="font-family:'Amiri'; margin-bottom:15px; color:var(--ink-soft)">جدول توزيع الكثافة حسب الأنشطة الستة</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>النشاط</th>
+            <th>1 ثانوي</th>
+            <th>2 ثانوي</th>
+            <th>3 ثانوي</th>
+            <th>الإجمالي</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>🎭 المسرحية</td>
+            <td>11</td>
+            <td>10</td>
+            <td>5</td>
+            <td><strong>26</strong></td>
+          </tr>
+          <tr>
+            <td>📦 النظام</td>
+            <td>13</td>
+            <td>6</td>
+            <td>10</td>
+            <td><strong>29</strong></td>
+          </tr>
+          <tr>
+            <td>🎓 فقرة 3 ثانوي</td>
+            <td>0</td>
+            <td>0</td>
+            <td>9</td>
+            <td><strong>9</strong></td>
+          </tr>
+          <tr>
+            <td>🎤 المقدمة (البودكاست)</td>
+            <td>0</td>
+            <td>0</td>
+            <td>1</td>
+            <td><strong>1</strong></td>
+          </tr>
+          <tr>
+            <td>🎶 الإنشاد</td>
+            <td>0</td>
+            <td>2</td>
+            <td>1</td>
+            <td><strong>3</strong></td>
+          </tr>
+          <tr>
+            <td>📜 الشعر</td>
+            <td>3</td>
+            <td>0</td>
+            <td>0</td>
+            <td><strong>3</strong></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 style="font-family:'Amiri'; margin-bottom:15px; color:var(--ink-soft)">تفاصيل الأنشطة ومساهمة الميسرات</h3>
+    <div class="act-grid">
+      
+      <!-- المسرحية -->
+      <div class="act-card">
+        <div class="act-header">
+          <div class="act-title">🎭 المسرحية</div>
+          <div class="act-total">26 مشاركة</div>
+        </div>
+        <div class="progress-row">
+          <div class="progress-label">1 ثانوي</div>
+          <div class="progress-track"><div class="progress-fill" style="width:42%; background:var(--sky)"></div></div>
+          <div class="progress-val">11</div>
+        </div>
+        <div class="progress-row">
+          <div class="progress-label">2 ثانوي</div>
+          <div class="progress-track"><div class="progress-fill" style="width:38%; background:var(--orange-2th)"></div></div>
+          <div class="progress-val">10</div>
+        </div>
+        <div class="progress-row">
+          <div class="progress-label">3 ثانوي</div>
+          <div class="progress-track"><div class="progress-fill" style="width:19%; background:var(--purple)"></div></div>
+          <div class="progress-val">5</div>
+        </div>
+        <div class="act-facilitators">
+          <strong>مساهمة الميسرات:</strong><br>
+          <span>نجلاء (9)</span> | <span>منة (6)</span> | <span>إيمان (6)</span> | <span>شيماء (5)</span>
+        </div>
+      </div>
+
+      <!-- النظام -->
+      <div class="act-card">
+        <div class="act-header">
+          <div class="act-title">📦 النظام والاستقبال</div>
+          <div class="act-total">29 مشاركة</div>
+        </div>
+        <div class="progress-row">
+          <div class="progress-label">1 ثانوي</div>
+          <div class="progress-track"><div class="progress-fill" style="width:45%; background:var(--sky)"></div></div>
+          <div class="progress-val">13</div>
+        </div>
+        <div class="progress-row">
+          <div class="progress-label">2 ثانوي</div>
+          <div class="progress-track"><div class="progress-fill" style="width:20%; background:var(--orange-2th)"></div></div>
+          <div class="progress-val">6</div>
+        </div>
+        <div class="progress-row">
+          <div class="progress-label">3 ثانوي</div>
+          <div class="progress-track"><div class="progress-fill" style="width:34%; background:var(--purple)"></div></div>
+          <div class="progress-val">10</div>
+        </div>
+        <div class="act-facilitators">
+          <strong>مساهمة الميسرات:</strong><br>
+          <span>منة (9)</span> | <span>إيمان (8)</span> | <span>شيماء (7)</span> | <span>نجلاء (5)</span>
+        </div>
+      </div>
+
+      <!-- فقرة 3 ثانوي -->
+      <div class="act-card">
+        <div class="act-header">
+          <div class="act-title">🎓 فقرة 3 ثانوي (التمكين)</div>
+          <div class="act-total">9 مشاركات</div>
+        </div>
+        <div class="progress-row">
+          <div class="progress-label">1 ثانوي</div>
+          <div class="progress-track"><div class="progress-fill" style="width:0%; background:var(--sky)"></div></div>
+          <div class="progress-val">0</div>
+        </div>
+        <div class="progress-row">
+          <div class="progress-label">2 ثانوي</div>
+          <div class="progress-track"><div class="progress-fill" style="width:0%; background:var(--orange-2th)"></div></div>
+          <div class="progress-val">0</div>
+        </div>
+        <div class="progress-row">
+          <div class="progress-label">3 ثانوي</div>
+          <div class="progress-track"><div class="progress-fill" style="width:100%; background:var(--purple)"></div></div>
+          <div class="progress-val">9</div>
+        </div>
+        <div class="act-facilitators">
+          <strong>مساهمة الميسرات:</strong><br>
+          <span>إيمان (3)</span> | <span>نجلاء (2)</span> | <span>منة (2)</span> | <span>شيماء (2)</span>
+        </div>
+      </div>
+
+      <!-- الإنشاد -->
+      <div class="act-card">
+        <div class="act-header">
+          <div class="act-title">🎶 الإنشاد</div>
+          <div class="act-total">3 مشاركات</div>
+        </div>
+        <div class="progress-row">
+          <div class="progress-label">1 ثانوي</div>
+          <div class="progress-track"><div class="progress-fill" style="width:0%; background:var(--sky)"></div></div>
+          <div class="progress-val">0</div>
+        </div>
+        <div class="progress-row">
+          <div class="progress-label">2 ثانوي</div>
+          <div class="progress-track"><div class="progress-fill" style="width:66%; background:var(--orange-2th)"></div></div>
+          <div class="progress-val">2</div>
+        </div>
+        <div class="progress-row">
+          <div class="progress-label">3 ثانوي</div>
+          <div class="progress-track"><div class="progress-fill" style="width:33%; background:var(--purple)"></div></div>
+          <div class="progress-val">1</div>
+        </div>
+        <div class="act-facilitators">
+          <strong>مساهمة الميسرات:</strong><br>
+          تم تفعيل هذا النشاط في مجموعة <span>منة (3)</span> فقط.
+        </div>
+      </div>
+
+      <!-- الشعر -->
+      <div class="act-card">
+        <div class="act-header">
+          <div class="act-title">📜 الشعر</div>
+          <div class="act-total">3 مشاركات</div>
+        </div>
+        <div class="progress-row">
+          <div class="progress-label">1 ثانوي</div>
+          <div class="progress-track"><div class="progress-fill" style="width:100%; background:var(--sky)"></div></div>
+          <div class="progress-val">3</div>
+        </div>
+        <div class="progress-row">
+          <div class="progress-label">2 ثانوي</div>
+          <div class="progress-track"><div class="progress-fill" style="width:0%; background:var(--orange-2th)"></div></div>
+          <div class="progress-val">0</div>
+        </div>
+        <div class="progress-row">
+          <div class="progress-label">3 ثانوي</div>
+          <div class="progress-track"><div class="progress-fill" style="width:0%; background:var(--purple)"></div></div>
+          <div class="progress-val">0</div>
+        </div>
+        <div class="act-facilitators">
+          <strong>مساهمة الميسرات:</strong><br>
+          تم تفعيل هذا النشاط لـ 1 ثانوي عبر <span>شيماء (2)</span> و <span>منة (1)</span>.
+        </div>
+      </div>
+
+      <!-- المقدمة -->
+      <div class="act-card">
+        <div class="act-header">
+          <div class="act-title">🎤 المقدمة / البودكاست</div>
+          <div class="act-total">1 مشاركة (مستقلة)</div>
+        </div>
+        <div style="font-size:13px; color:#555; line-height:1.6">
+          اقتصرت المشاركة المباشرة لفتيات الثانوي في التقديم والبودكاست على <strong>فتاة واحدة من (3 ثانوي)</strong> في مجموعة <span>نجلاء</span>.<br><br>
+          *ملاحظة: أغلب المقدمات تم إعدادها وتقديمها بواسطة فتيات الجامعة بشكل مباشر كدعم للمشروع.
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- القسم 3: تقييم الميسرات -->
+  <section class="section" id="tab-facilitators">
+    <div class="fac-grid">
+      <div class="fac-card" style="border-top: 4px solid var(--purple)">
+        <span class="fac-tag">النمط الاستراتيجي التحليلي</span>
+        <h4 style="margin-bottom:10px">نجلاء</h4>
+        <p style="font-size:13px; color:#555; line-height:1.6">
+          <strong>نقاط القوة:</strong> الأعلى وعياً بالجانب النفسي وأثره على الأداء. اقترحت مؤشرات قياس (KPIs) واضحة.<br>
+          <strong>التوزيع:</strong> توازن بين 1 ثانوي (7) و 3 ثانوي (7)، مع تركيز عالٍ لـ 3 ثانوي في الأدوار المحورية للمسرحية.
+        </p>
+      </div>
+      <div class="fac-card" style="border-top: 4px solid var(--sky)">
+        <span class="fac-tag">النمط الإداري التنظيمي</span>
+        <h4 style="margin-bottom:10px">شيماء</h4>
+        <p style="font-size:13px; color:#555; line-height:1.6">
+          <strong>نقاط القوة:</strong> ركزت على الهياكل التنظيمية، تقسيم المهام، وخطط الطوارئ لتفادي التكرار.<br>
+          <strong>التوزيع:</strong> نجحت بشكل ملحوظ في دمج الفئة الصغرى 1 ثانوي (8 فتيات)، لكن سجلت أقل نسبة مشاركة لـ 3 ثانوي (4 فتيات).
+        </p>
+      </div>
+      <div class="fac-card" style="border-top: 4px solid var(--teal)">
+        <span class="fac-tag">النمط التحفيزي الإبداعي</span>
+        <h4 style="margin-bottom:10px">منة</h4>
+        <p style="font-size:13px; color:#555; line-height:1.6">
+          <strong>نقاط القوة:</strong> حققت أعلى معدل إشراك فردي. تميزت بالسرعة في التنفيذ وتفعيل جلسات المنارة.<br>
+          <strong>التوزيع:</strong> تفردت بأعلى قدرة على دمج الصف 2 ثانوي (8 فتيات)، وتفعيل نشاط الإنشاد.
+        </p>
+      </div>
+      <div class="fac-card" style="border-top: 4px solid var(--rose)">
+        <span class="fac-tag">النمط الفني التدريبي</span>
+        <h4 style="margin-bottom:10px">إيمان</h4>
+        <p style="font-size:13px; color:#555; line-height:1.6">
+          <strong>نقاط القوة:</strong> التركيز الدقيق على جودة الأداء الفني (لغة الجسد، حركة المسرح، الحفظ).<br>
+          <strong>التوزيع:</strong> ركزت بقوة على 3 ثانوي (8 فتيات) لضمان احترافية عروض المسرحية وفقرة التخرج.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- القسم 4: التحليل والمخاطر -->
+  <section class="section" id="tab-analysis">
+    <div class="analysis-grid">
+      <div class="analysis-card positive">
+        <h4 style="color:var(--teal); margin-bottom:15px">✅ الإيجابيات ومكاسب المشروع</h4>
+        <ul style="font-size:13.5px; color:#333; line-height:1.8; padding-right:20px">
+          <li><strong>الالتزام:</strong> انضباط عالٍ من الفتيات في الحفظ والأداء رغم ضغوط الدراسة.</li>
+          <li><strong>العمل الجماعي:</strong> نجاح باهر في تفعيل دور فتيات الجامعة كمدربات وموجهات.</li>
+          <li><strong>المهارات الحديثة:</strong> تدريب الفتيات (خاصة 3 ثانوي) على أدوات الذكاء الاصطناعي والتحدث أمام الجمهور.</li>
+          <li><strong>المرونة:</strong> سرعة التكيف مع التغييرات، وتجهيز بعض الفقرات في وقت قياسي.</li>
+        </ul>
+      </div>
+      
+      <div class="analysis-card improvement">
+        <h4 style="color:var(--rose); margin-bottom:15px">💡 فرص التحسين (الفجوات النظامية)</h4>
+        <ul style="font-size:13.5px; color:#333; line-height:1.8; padding-right:20px">
+          <li><strong>التخطيط المركزي:</strong> التأخر في التحضير وعدم جاهزية الفكرة الموحدة مبكراً.</li>
+          <li><strong>إدارة المدربين:</strong> غياب توجيه المدربين الخارجيين لرؤية المشروع، مما أدى أحياناً لنقل طاقة سلبية.</li>
+          <li><strong>الضغط المزدوج:</strong> تكليف الفتاة الواحدة بمهام متعددة (حفلتين) وتضارب المواعيد مع الدراسة.</li>
+          <li><strong>التمكين المبكر:</strong> حاجة لإتاحة الفرصة لفتيات 1 و 2 ثانوي لتقديم المقدمات والفقرات بدلاً من اقتصارها على الجامعة و3 ثانوي.</li>
+        </ul>
+      </div>
+
+      <div class="analysis-card risk">
+        <h4 style="color:var(--orange-2th); margin-bottom:15px">⚠️ المخاطر والتوصيات الاستراتيجية</h4>
+        <ul style="font-size:13.5px; color:#333; line-height:1.8; padding-right:20px">
+          <li><strong>إرهاق الفتيات:</strong> يُنصح بتطبيق مؤشر قياس الإجهاد (الذي اقترحته نجلاء) وتوزيع الأعباء بقاعدة بيانات موحدة.</li>
+          <li><strong>توحيد الرؤية:</strong> إنشاء "غرفة عمليات مركزية" قبل الحدث بـ 3 أسابيع لاعتماد النصوص وتوزيع الأدوار.</li>
+          <li><strong>دليل المدرب:</strong> إعداد ورقة توجيهية للمدربين الخارجيين تشرح الهدف التربوي وكيفية التعامل النفسي السليم مع الفتيات.</li>
+          <li><strong>استدامة النجاح:</strong> دمج الأساليب الأربعة (استراتيجية نجلاء، دقة شيماء، إبداع منة، وفنية إيمان) في قالب عمل مؤسسي موحد.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<div class="footer">
+  تقرير الاستشاري النفسي – مشروع الخريجات 2026<br>
+  يشتمل التقرير على تحليل شامل للإحصاءات الفردية، توزيع الصفوف (1ث، 2ث، 3ث)، تفصيل الأنشطة الستة، والتحليل الاستراتيجي.
+</div>
+
+<script>
+  document.querySelectorAll('.nav-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      tab.classList.add('active');
+      document.getElementById('tab-' + tab.dataset.tab).classList.add('active');
+      
+      // Trigger simple animation for progress bars when switching tabs
+      if (tab.dataset.tab === 'activities') {
+        const fills = document.querySelectorAll('.progress-fill');
+        fills.forEach(fill => {
+          const w = fill.style.width;
+          fill.style.width = '0%';
+          setTimeout(() => { fill.style.width = w; }, 50);
+        });
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
